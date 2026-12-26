@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giriş</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e0b10">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#0e0b10}body{display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 24px calc(env(safe-area-inset-bottom,0px) + 20px);color:#f3eef6;font:17px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:100%;max-width:330px;display:grid;justify-items:center;gap:16px;text-align:center}main[hidden]{display:none}
+svg{width:44px;height:44px;fill:none;stroke:#8b8094;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+form{width:100%;display:grid;gap:12px}input{width:100%;height:56px;border-radius:16px;border:1px solid #3a3141;background:#1a151e;color:#fff;font:500 21px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;outline:0}input:focus{border-color:#8b8094}input::placeholder{color:#8b8094;letter-spacing:0;font:17px -apple-system,sans-serif}
+button{height:54px;border:0;border-radius:16px;background:#e9e2ee;color:#17121b;font:600 17px -apple-system,"Segoe UI",sans-serif;cursor:pointer}button:disabled{opacity:.5}p{margin:0;min-height:25px;color:#ff9aa9}
+</style>
+</head>
+<body>
+<main id="kapi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>
+<form id="f"><input id="k" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Giriş kodu" aria-label="Giriş kodu"><button id="d">Aç</button></form><p id="b" role="status"></p></main>
+<script src="kapi.js"></script>
+</body>
+</html>
