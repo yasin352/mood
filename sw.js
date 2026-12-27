@@ -1,6 +1,6 @@
 /* Sayfa kilitlidir: içerik paket.bin içinde şifreli durur. Kodu bilen cihazda açılır, sonra internetsiz de çalışır. */
 "use strict";
-const SURUM = "7543b22d205b", TUZ = "rg9/akWIsJv+EQtTegpAjw==", TUR = 600000, KABUK = "k-" + SURUM, ICERIK = "i-" + SURUM, DOSYA = ["./", "kapi.js"];
+const SURUM = "4e0e168f5d36", TUZ = "rg9/akWIsJv+EQtTegpAjw==", TUR = 600000, KABUK = "k-" + SURUM, ICERIK = "i-" + SURUM, DOSYA = ["./", "kapi.js"];
 const TURLER = { html: "text/html; charset=utf-8", js: "application/javascript; charset=utf-8", json: "application/json", webmanifest: "application/manifest+json", png: "image/png", webp: "image/webp", woff2: "font/woff2", yml: "text/plain; charset=utf-8" };
 
 /* anahtar bu cihazda ayrı bir kasada durur */
