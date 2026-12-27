@@ -1,6 +1,6 @@
 /* Sayfa kilitlidir: içerik paket.bin içinde şifreli durur. Kodu bilen cihazda açılır, sonra internetsiz de çalışır. */
 "use strict";
-const SURUM = "e76081e52cff", TUZ = "rg9/akWIsJv+EQtTegpAjw==", TUR = 600000, KABUK = "k-" + SURUM, ICERIK = "i-" + SURUM, DOSYA = ["./", "kapi.js"];
+const SURUM = "7543b22d205b", TUZ = "rg9/akWIsJv+EQtTegpAjw==", TUR = 600000, KABUK = "k-" + SURUM, ICERIK = "i-" + SURUM, DOSYA = ["./", "kapi.js"];
 const TURLER = { html: "text/html; charset=utf-8", js: "application/javascript; charset=utf-8", json: "application/json", webmanifest: "application/manifest+json", png: "image/png", webp: "image/webp", woff2: "font/woff2", yml: "text/plain; charset=utf-8" };
 
 /* anahtar bu cihazda ayrı bir kasada durur */
@@ -19,7 +19,7 @@ async function paketAc(anahtar) {
 const acikMi = async () => !!(await (await caches.open(ICERIK)).match("./"));
 
 self.addEventListener("install", (e) => e.waitUntil((async () => { await (await caches.open(KABUK)).addAll(DOSYA.map((d) => new Request(d, { cache: "reload" }))); const a = await anahtarOku(); if (a) await paketAc(a.anahtar).catch((h) => { if (h?.ag) throw new Error("paket inmedi"); }); await self.skipWaiting(); })()));
-self.addEventListener("activate", (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== KABUK && k !== ICERIK) await caches.delete(k); await self.clients.claim(); })()));
+self.addEventListener("activate", (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (/^[ki]-/.test(k) && k !== KABUK && k !== ICERIK) await caches.delete(k); /* aynı adresteki öbür uygulamanın dosyalarına dokunma */ await self.clients.claim(); })()));
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith((async () => { const s = e.request.mode === "navigate" ? "./" : e.request, o = { ignoreSearch: true }; for (const k of [ICERIK, KABUK]) { const r = await (await caches.open(k)).match(s, o); if (r) return r; } return fetch(e.request); })());
@@ -38,5 +38,5 @@ self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.showNotification(n.title || "Hatırlatma", { body: n.body || "", icon: "simge/192.png", tag: n.tag || "h", data: { adres: n.navigate } }));
 });
 self.addEventListener("notificationclick", (e) => {
-  e.notification.close(); e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((l) => { const c = l[0]; if (!c) return self.clients.openWindow(e.notification.data?.adres || "./#planli"); c.postMessage({ git: "planli" }); return c.focus(); }));
+  e.notification.close(); e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((l) => { const c = l.find((x) => x.url.startsWith(self.registration.scope)); if (!c) return self.clients.openWindow(e.notification.data?.adres || "./#planli"); c.postMessage({ git: "planli" }); return c.focus(); }));
 });
