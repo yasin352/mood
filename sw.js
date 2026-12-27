@@ -1,6 +1,6 @@
 /* Sayfa kilitlidir: içerik paket.bin içinde şifreli durur. Kodu bilen cihazda açılır, sonra internetsiz de çalışır. */
 "use strict";
-const SURUM = "4e0e168f5d36", TUZ = "rg9/akWIsJv+EQtTegpAjw==", TUR = 600000, KABUK = "k-" + SURUM, ICERIK = "i-" + SURUM, DOSYA = ["./", "kapi.js"];
+const SURUM = "ae90ac9e6a19", TUZ = "rg9/akWIsJv+EQtTegpAjw==", TUR = 600000, KABUK = "k-" + SURUM, ICERIK = "i-" + SURUM, DOSYA = ["./", "kapi.js"];
 const TURLER = { html: "text/html; charset=utf-8", js: "application/javascript; charset=utf-8", json: "application/json", webmanifest: "application/manifest+json", png: "image/png", webp: "image/webp", woff2: "font/woff2", yml: "text/plain; charset=utf-8" };
 
 /* anahtar bu cihazda ayrı bir kasada durur */
@@ -33,9 +33,10 @@ self.addEventListener("message", (e) => {
   })());
 });
 
+/* gelen bildirimde ayrıntı yazmaz; bugünün sözü bu cihazda duruyorsa o gösterilir. Yeni iPhone bildirimi hazır verir (e.notification), eskisi veri olarak */
 self.addEventListener("push", (e) => {
-  let n = {}; try { const v = e.data.json(); n = v.notification || v; } catch { n = { body: e.data?.text() }; }
-  e.waitUntil(self.registration.showNotification(n.title || "Hatırlatma", { body: n.body || "", icon: "simge/192.png", tag: n.tag || "h", data: { adres: n.navigate } }));
+  let n = e.notification; if (!n) try { const v = e.data.json(); n = v.notification || v; } catch { n = { body: e.data?.text() }; }
+  e.waitUntil((async () => { const l = await kasa("readonly", (b) => b.get("h")).catch(() => null), g = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date()); return self.registration.showNotification(n.title || "Hatırlatma", { body: (/^alarm/.test(n.tag) && l?.[g]) || n.body || "", icon: "simge/192.png", tag: n.tag || "h", data: { adres: n.navigate } }); })());
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close(); e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((l) => { const c = l.find((x) => x.url.startsWith(self.registration.scope)); if (!c) return self.clients.openWindow(e.notification.data?.adres || "./#planli"); c.postMessage({ git: "planli" }); return c.focus(); }));
